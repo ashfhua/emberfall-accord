@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Accord — a lane-duel card game</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/cards.css">
+<link rel="stylesheet" href="css/screens.css">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <canvas id="fx-canvas" width="1280" height="800"></canvas>
+    <div id="table-glow"></div>
+
+    <aside id="sidebar">
+      <div id="logo">
+        <div id="logo-mark">▲</div>
+        <div>
+          <h1>EMBERFALL</h1>
+          <p>ACCORD · lane duel</p>
+        </div>
+      </div>
+
+      <section id="enemy-panel" class="hero-panel enemy" data-hero="enemy" title="Keeper of Ash">
+        <div class="portrait moon"><span>☾</span></div>
+        <div class="hero-meta">
+          <h2>Keeper of Ash</h2>
+          <p class="hero-sub">the moonlit rival</p>
+          <div class="hero-stats">
+            <span class="hp-badge" id="enemy-hp">♥ 24</span>
+            <span class="pile-badge" id="enemy-piles">Deck 20 · Hand 4</span>
+          </div>
+          <div class="energy-row" id="enemy-energy"></div>
+        </div>
+      </section>
+
+      <div id="turn-banner"><span id="round-label">Round 1</span><strong id="turn-label">Your turn</strong></div>
+
+      <section id="player-panel" class="hero-panel player" data-hero="player" title="Warden of the Dawn">
+        <div class="portrait sun"><span>☀</span></div>
+        <div class="hero-meta">
+          <h2>Warden of Dawn</h2>
+          <p class="hero-sub">that's you, card-slinger</p>
+          <div class="hero-stats">
+            <span class="hp-badge" id="player-hp">♥ 24</span>
+            <span class="pile-badge" id="player-piles">Deck 20 · Hand 4</span>
+          </div>
+          <div class="energy-row" id="player-energy"></div>
+        </div>
+      </section>
+
+      <div id="log" aria-live="polite"></div>
+
+      <button id="end-turn" type="button">END TURN <span>Space</span></button>
+      <div id="side-buttons">
+        <button id="sound-btn" type="button">♪ Sound on</button>
+        <button id="help-btn" type="button">? How to play</button>
+        <button id="restart-btn" type="button">↻ Restart</button>
+      </div>
+    </aside>
+
+    <main id="arena">
+      <div id="enemy-hand" class="hand enemy-hand"></div>
+
+      <div id="board">
+        <div class="lane" data-lane="0">
+          <div class="slot enemy-slot" data-side="enemy" data-lane="0"></div>
+          <div class="lane-label ember">▲ EMBER LANE <span>+1 ATK</span></div>
+          <div class="slot player-slot" data-side="player" data-lane="0"></div>
+        </div>
+        <div class="lane" data-lane="1">
+          <div class="slot enemy-slot" data-side="enemy" data-lane="1"></div>
+          <div class="lane-label tide">● TIDE LANE <span>+1 ATK</span></div>
+          <div class="slot player-slot" data-side="player" data-lane="1"></div>
+        </div>
+        <div class="lane" data-lane="2">
+          <div class="slot enemy-slot" data-side="enemy" data-lane="2"></div>
+          <div class="lane-label grove">◆ GROVE LANE <span>+1 ATK</span></div>
+          <div class="slot player-slot" data-side="player" data-lane="2"></div>
+        </div>
+      </div>
+
+      <div id="hint-bar">Pick a card from your hand.</div>
+      <div id="player-hand" class="hand player-hand"></div>
+    </main>
+
+    <div id="floaters"></div>
+
+    <section id="title-screen" class="overlay">
+      <div class="title-inner">
+        <p class="title-kicker">A LANE-DUEL CARD GAME OF SPARKS, TIDES &amp; THORNS</p>
+        <h1 class="game-title">EMBERFALL<br><span>ACCORD</span></h1>
+        <p class="title-tag">Outwit the Keeper of Ash across three elemental lanes.<br>
+        Match a creature to its lane for <strong>+1 ATK</strong> — then break the moonlit guard.</p>
+        <div id="title-cards"></div>
+        <div class="difficulty-row" role="group" aria-label="Difficulty">
+          <button type="button" data-difficulty="casual">☀ Casual<small>Keeper · 21 ♥</small></button>
+          <button type="button" data-difficulty="keeper" class="chosen">☾ Keeper<small>Keeper · 24 ♥</small></button>
+          <button type="button" data-difficulty="ashlord">♛ Ashlord<small>Keeper · 27 ♥</small></button>
+        </div>
+        <button id="play-btn" type="button">▶ &nbsp;PLAY THE DUEL</button>
+        <p class="title-keys">Mouse: click a card, then a lane or target &nbsp;·&nbsp; Keys: 1–7 pick · Q W E lanes · Space end turn</p>
+      </div>
+    </section>
+
+    <section id="end-screen" class="overlay hidden">
+      <div class="end-inner">
+        <p id="end-kicker">THE ACCORD IS SEALED</p>
+        <h1 id="end-title">VICTORY</h1>
+        <p id="end-text">The Keeper of Ash bows to the dawn.</p>
+        <div id="end-stats"></div>
+        <div class="end-buttons">
+          <button id="again-btn" type="button">↻ &nbsp;PLAY AGAIN</button>
+          <button id="title-btn" type="button">Title screen</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="help-screen" class="overlay hidden">
+      <div class="help-inner">
+        <h1>How to play</h1>
+        <div class="help-grid">
+          <div><h3>☀ Your turn</h3><p>You gain energy each round (up to 7) and draw a card. Click a card in your hand, then click a glowing lane to summon it. Spells either cast at once or ask for a target.</p></div>
+          <div><h3>▲ Lane affinity</h3><p>Ember, Tide and Grove creatures gain <strong>+1 ATK</strong> in their matching lane. Storm creatures gain +1 ATK in any lane. Placement is half the battle.</p></div>
+          <div><h3>✦ Attacking</h3><p>Creatures can attack from the next turn — <strong>Swift</strong> ones attack at once. Click a ready creature, then an enemy creature or the Keeper. Both creatures deal damage to each other.</p></div>
+          <div><h3>◆ Keywords</h3><p><strong>Guard</strong> must be attacked first. <strong>Shield</strong> blocks the first hit. <strong>Mend</strong> heals your hero, <strong>Surge</strong> burns the enemy hero, <strong>Draw</strong> draws a card — all when played.</p></div>
+        </div>
+        <p class="help-win">Reduce the Keeper of Ash from ♥ 24 to ♥ 0 before your own light goes out. Empty deck? Each draw then costs you 1, 2, 3… ♥.</p>
+        <button id="help-close" type="button">Back to the duel</button>
+      </div>
+    </section>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+/* Emberfall Accord — title, victory/defeat and help overlays. */
+.overlay {
+  position: absolute; inset: 0; z-index: 40;
+  display: grid; place-items: center; text-align: center;
+  background: radial-gradient(880px 560px at 50% 34%, rgba(38, 52, 110, .88), rgba(6, 9, 24, .94) 74%);
+  backdrop-filter: blur(2px);
+  transition: opacity .35s ease;
+}
+.overlay.hidden { opacity: 0; pointer-events: none; }
+
+.title-inner { width: 980px; padding-top: 6px; }
+.title-kicker { font-family: "Trebuchet MS", Verdana, sans-serif; font-size: 15px; font-weight: 800; letter-spacing: 4.5px; color: #9fd8cb; }
+.game-title {
+  margin-top: 8px; font-size: 104px; line-height: .92; letter-spacing: 7px; font-weight: 900;
+  color: #ffe9b8;
+  text-shadow: 0 3px 0 #b3540e, 0 7px 0 rgba(90, 36, 4, .85), 0 16px 42px rgba(0,0,0,.75), 0 0 64px rgba(255, 150, 50, .4);
+}
+.game-title span {
+  color: #cfe9ff; letter-spacing: 26px; margin-right: -26px;
+  text-shadow: 0 3px 0 #1d5f96, 0 7px 0 rgba(10, 44, 82, .9), 0 16px 42px rgba(0,0,0,.75), 0 0 64px rgba(90, 180, 255, .45);
+}
+.title-tag { margin-top: 16px; font-size: 20.5px; line-height: 1.45; color: #eef2ff; }
+.title-tag strong { color: #ffd98a; }
+#title-cards { display: flex; justify-content: center; margin: 16px 0 2px; height: 188px; }
+#title-cards .card { width: 134px; margin: 0 -16px; }
+#title-cards .card:nth-child(1) { transform: rotate(-11deg) translateY(14px); }
+#title-cards .card:nth-child(2) { transform: rotate(-4deg) translateY(2px); z-index: 2; }
+#title-cards .card:nth-child(3) { transform: rotate(3deg) translateY(0); z-index: 3; }
+#title-cards .card:nth-child(4) { transform: rotate(10deg) translateY(12px); }
+.difficulty-row { display: flex; justify-content: center; gap: 12px; margin: 10px 0 14px; }
+.difficulty-row button {
+  font-family: "Trebuchet MS", Verdana, sans-serif; font-size: 18px; font-weight: 900; color: #dbe7ff;
+  background: rgba(30, 44, 78, .8); border: 2px solid rgba(160,190,240,.45);
+  border-radius: 13px; padding: 9px 26px 7px; cursor: pointer; line-height: 1.15;
+}
+.difficulty-row button small { display: block; font-size: 12px; font-weight: 700; color: #9fb6da; letter-spacing: .6px; }
+.difficulty-row button:hover { background: rgba(48, 68, 116, .95); }
+.difficulty-row button.chosen { color: #2a1602; background: linear-gradient(180deg, #ffd98a, #f59b23); border-color: #fff0c2; box-shadow: 0 0 24px rgba(255, 190, 80, .55); }
+.difficulty-row button.chosen small { color: #6b3d08; }
+#play-btn, #again-btn {
+  font-family: "Trebuchet MS", Verdana, sans-serif; font-size: 27px; font-weight: 900; letter-spacing: 3px;
+  color: #2a1602; padding: 17px 58px; border-radius: 16px; cursor: pointer;
+  background: linear-gradient(180deg, #ffe3a1, #f59b23); border: 3px solid #fff3d6;
+  box-shadow: 0 7px 0 #9a5410, 0 18px 38px rgba(0,0,0,.55), 0 0 44px rgba(255, 180, 70, .45);
+  transition: transform .12s, filter .12s;
+}
+#play-btn:hover, #again-btn:hover { filter: brightness(1.09); transform: translateY(-2px) scale(1.02); }
+#play-btn:active, #again-btn:active { transform: translateY(4px); box-shadow: 0 3px 0 #9a5410; }
+.title-keys { margin-top: 15px; font-family: "Trebuchet MS", Verdana, sans-serif; font-size: 14.5px; color: #aebfdc; }
+
+#end-screen { background: radial-gradient(820px 520px at 50% 36%, rgba(30, 44, 96, .72), rgba(5, 8, 20, .9) 76%); }
+#end-screen.defeat { background: radial-gradient(820px 520px at 50% 36%, rgba(74, 30, 44, .72), rgba(12, 5, 12, .92) 76%); }
+.end-inner { width: 900px; }
+#end-kicker { font-family: "Trebuchet MS", Verdana, sans-serif; font-size: 16px; font-weight: 800; letter-spacing: 6px; color: #9fd8cb; }
+#end-title {
+  margin-top: 10px; font-size: 128px; letter-spacing: 12px; line-height: 1; font-weight: 900; color: #ffe9b8;
+  text-shadow: 0 4px 0 #b3540e, 0 9px 0 rgba(90,36,4,.85), 0 20px 52px rgba(0,0,0,.8), 0 0 80px rgba(255,170,60,.55);
+  animation: end-title-in .7s cubic-bezier(.18, 1.5, .36, 1);
+}
+#end-screen.defeat #end-title { color: #d9c8ff; text-shadow: 0 4px 0 #4a2f8f, 0 9px 0 rgba(36,20,80,.9), 0 20px 52px rgba(0,0,0,.85), 0 0 80px rgba(150,110,255,.5); }
+@keyframes end-title-in { from { transform: scale(.55); opacity: 0; } }
+#end-text { margin-top: 14px; font-size: 23px; font-style: italic; color: #eef2ff; }
+#end-stats { display: flex; justify-content: center; gap: 14px; margin: 28px 0 30px; }
+.stat-chip {
+  min-width: 158px; padding: 13px 18px 11px; border-radius: 15px;
+  background: rgba(14, 22, 48, .85); border: 2px solid rgba(244,234,210,.3);
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+}
+.stat-chip b { display: block; font-size: 36px; color: #ffd98a; line-height: 1.05; }
+.stat-chip span { font-size: 13px; font-weight: 800; letter-spacing: 1.8px; color: #aebfdc; text-transform: uppercase; }
+.end-buttons { display: flex; justify-content: center; gap: 14px; align-items: center; }
+#title-btn {
+  font-family: "Trebuchet MS", Verdana, sans-serif; font-size: 18px; font-weight: 800; color: #dbe7ff;
+  background: rgba(30,44,78,.85); border: 2px solid rgba(160,190,240,.5);
+  border-radius: 14px; padding: 16px 30px; cursor: pointer;
+}
+#title-btn:hover { background: rgba(48,68,116,.95); }
+
+.help-inner { width: 940px; padding: 34px 44px 30px; border-radius: 22px; background: rgba(10, 16, 38, .94); border: 2.5px solid rgba(255,217,138,.5); box-shadow: 0 30px 80px rgba(0,0,0,.7); }
+.help-inner h1 { font-size: 46px; letter-spacing: 3px; color: #ffe9b8; margin-bottom: 20px; }
+.help-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 26px; text-align: left; }
+.help-grid h3 { font-family: "Trebuchet MS", Verdana, sans-serif; font-size: 19px; color: #9fd8cb; margin-bottom: 5px; }
+.help-grid p { font-size: 17px; line-height: 1.5; color: #e6ecfa; }
+.help-grid strong, .help-win strong { color: #ffd98a; }
+.help-win { margin: 20px 0 22px; font-size: 18px; font-style: italic; color: #fff3cf; }
+#help-close {
+  font-family: "Trebuchet MS", Verdana, sans-serif; font-size: 19px; font-weight: 900; letter-spacing: 1.5px;
+  color: #2a1602; padding: 13px 42px; border-radius: 13px; cursor: pointer;
+  background: linear-gradient(180deg, #ffd98a, #f59b23); border: 2.5px solid #fff0c2;
+}

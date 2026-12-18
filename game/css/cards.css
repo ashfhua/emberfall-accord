@@ -1,0 +1,135 @@
+/* Emberfall Accord — the cards themselves: frames, art window, stats, states. */
+.card {
+  --frame-a: #8a5a20; --frame-b: #4c2f0e; --accent: #ffb37a;
+  position: relative; flex: none;
+  width: 150px; aspect-ratio: 150 / 196;
+  container-type: inline-size;
+  border-radius: 14px;
+  background: linear-gradient(165deg, var(--frame-a), var(--frame-b) 78%);
+  border: 2.5px solid rgba(255, 240, 205, .85);
+  box-shadow: 0 10px 22px rgba(0,0,0,.5), inset 0 0 0 2px rgba(0,0,0,.35);
+  color: #fff8e6;
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.card.ember { --frame-a: #c2511a; --frame-b: #571f08; --accent: #ffb37a; }
+.card.tide  { --frame-a: #1d6fb8; --frame-b: #0a2c52; --accent: #9fd4ff; }
+.card.grove { --frame-a: #2e8b4f; --frame-b: #103d22; --accent: #a9ecc4; }
+.card.storm { --frame-a: #6d4fc2; --frame-b: #2a1858; --accent: #d3bfff; }
+.card.spell { border-style: solid; box-shadow: 0 10px 22px rgba(0,0,0,.5), inset 0 0 0 2px rgba(255,255,255,.35), 0 0 14px var(--accent); }
+
+.card .cost {
+  position: absolute; left: -4cqw; top: -4cqw; z-index: 4;
+  width: 21cqw; height: 21cqw; display: grid; place-items: center;
+  font-size: 13.5cqw; font-weight: 900; color: #fff;
+  background: radial-gradient(circle at 36% 30%, #bff1ff, #1479c4 72%);
+  border: 2px solid #e8fbff; border-radius: 50%;
+  text-shadow: 0 1.5px 2px rgba(0,0,0,.6);
+  box-shadow: 0 4px 10px rgba(0,0,0,.45);
+}
+.card .element {
+  position: absolute; right: 3.5cqw; top: 2.5cqw; z-index: 4;
+  font-size: 11cqw; color: var(--accent); text-shadow: 0 1px 3px rgba(0,0,0,.7);
+}
+.card .art {
+  position: absolute; left: 6cqw; right: 6cqw; top: 13cqw; height: 47cqw;
+  border-radius: 5cqw; overflow: hidden;
+  border: 1.5px solid rgba(255,255,255,.55);
+  box-shadow: inset 0 0 18px rgba(0,0,0,.45);
+}
+.card .art svg { width: 100%; height: 100%; display: block; }
+.card .name {
+  position: absolute; left: 4cqw; right: 4cqw; top: 62cqw; z-index: 3;
+  text-align: center; font-weight: 900; font-size: 9.6cqw; letter-spacing: .2cqw; line-height: 1.05;
+  color: #fff6dd; text-shadow: 0 1.5px 3px rgba(0,0,0,.75);
+  background: linear-gradient(90deg, transparent, rgba(0,0,0,.42) 18%, rgba(0,0,0,.42) 82%, transparent);
+  padding: 1.2cqw 0;
+}
+.card .kind {
+  position: absolute; left: 0; right: 0; top: 75.5cqw;
+  text-align: center; font-size: 6.1cqw; font-weight: 800; letter-spacing: .9cqw; white-space: nowrap;
+  color: var(--accent); text-transform: uppercase;
+}
+.card .rules {
+  position: absolute; left: 8cqw; right: 8cqw; top: 84cqw; height: 30cqw;
+  display: grid; place-items: center; text-align: center;
+  font-size: 7.6cqw; line-height: 1.28; color: #fdf3da;
+  background: rgba(10, 8, 4, .38); border-radius: 4cqw; padding: 2cqw 3cqw;
+}
+.card .rules b { color: #ffd98a; }
+.card .atk, .card .hp {
+  position: absolute; bottom: -3.5cqw; z-index: 4;
+  min-width: 22cqw; height: 22cqw; padding: 0 2cqw;
+  display: grid; place-items: center;
+  font-size: 13cqw; font-weight: 900; color: #fff;
+  border: 2px solid #fff3d6; text-shadow: 0 1.5px 2px rgba(0,0,0,.65);
+  box-shadow: 0 4px 10px rgba(0,0,0,.45);
+}
+.card .atk { left: -3.5cqw; border-radius: 32% 32% 46% 46%; background: radial-gradient(circle at 38% 28%, #ffd98a, #d97c06 74%); }
+.card .hp { right: -3.5cqw; border-radius: 46% 46% 32% 32%; background: radial-gradient(circle at 38% 28%, #ff9a8a, #c41f1f 74%); }
+.card .atk small, .card .hp small { font-size: 6.5cqw; margin-right: .8cqw; }
+.card .atk.buffed { color: #fff7ae; box-shadow: 0 0 14px rgba(255, 220, 90, .95); }
+.card .hp.hurt { color: #ffd2c9; }
+.card .shield-badge {
+  position: absolute; right: 3cqw; top: 47cqw; z-index: 4;
+  font-size: 6.2cqw; font-weight: 900; letter-spacing: 1.2cqw; color: #123;
+  background: linear-gradient(180deg, #eaf6ff, #9fd4ff); border: 1.5px solid #fff;
+  border-radius: 999px; padding: 1cqw 3cqw;
+  box-shadow: 0 3px 8px rgba(0,0,0,.45);
+}
+.card .guard-ribbon {
+  position: absolute; left: 0; right: 0; top: 55cqw; z-index: 3;
+  text-align: center; font-size: 6.4cqw; font-weight: 900; letter-spacing: 2.4cqw; color: #ffe9b8;
+  background: linear-gradient(90deg, transparent, rgba(90, 60, 4, .85) 22%, rgba(90, 60, 4, .85) 78%, transparent);
+  padding: .8cqw 0;
+}
+
+/* hand presentation */
+.player-hand .card { width: 130px; margin: 0 -11px; transform-origin: 50% 120%; cursor: pointer; }
+.player-hand .card:hover { transform: translateY(-34px) rotate(0deg) scale(1.14) !important; z-index: 30; }
+.player-hand .card.selected { transform: translateY(-42px) rotate(0deg) scale(1.16) !important; z-index: 31; box-shadow: 0 0 0 3.5px #ffd98a, 0 18px 34px rgba(0,0,0,.6), 0 0 30px rgba(255,200,80,.75); }
+.player-hand .card.unaffordable { filter: grayscale(.65) brightness(.68); }
+.player-hand .card.unaffordable .cost { background: radial-gradient(circle at 36% 30%, #ffb3a6, #b02a1a 74%); }
+.player-hand .card .key-hint {
+  position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%);
+  font-size: 12px; font-weight: 800; color: #ffe9b8;
+  background: rgba(8,12,28,.85); border: 1.5px solid rgba(255,217,138,.6);
+  border-radius: 6px; padding: 1px 8px;
+}
+
+/* board presentation */
+.slot .card { width: 146px; }
+.slot .card.ready { cursor: pointer; box-shadow: 0 0 0 3px #7df0a8, 0 12px 24px rgba(0,0,0,.55), 0 0 26px rgba(90,240,160,.65); animation: ready-bob 1.1s ease-in-out infinite alternate; }
+@keyframes ready-bob { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+.slot .card.attacker { box-shadow: 0 0 0 4px #ffd98a, 0 16px 30px rgba(0,0,0,.6), 0 0 34px rgba(255,200,80,.85); transform: translateY(-8px) scale(1.05); z-index: 8; }
+.slot .card.targetable { cursor: pointer; box-shadow: 0 0 0 3.5px #ff5d5d, 0 12px 24px rgba(0,0,0,.55), 0 0 28px rgba(255,93,93,.7); animation: pulse-target .7s ease-in-out infinite alternate; }
+.slot .card.exhausted { filter: grayscale(.45) brightness(.78); transform: rotate(-4deg); }
+.slot .card.sleeping { filter: brightness(.86); }
+.slot .card .zzz {
+  position: absolute; right: 4cqw; bottom: 24cqw; z-index: 5;
+  font-size: 10cqw; font-weight: 900; color: #cfe3ff; text-shadow: 0 2px 4px rgba(0,0,0,.8);
+}
+.slot .card.lunging-up { animation: lunge-up .42s ease; z-index: 12; }
+.slot .card.lunging-down { animation: lunge-down .42s ease; z-index: 12; }
+@keyframes lunge-up { 40% { transform: translateY(-52px) scale(1.09) rotate(-2deg); } }
+@keyframes lunge-down { 40% { transform: translateY(52px) scale(1.09) rotate(2deg); } }
+.slot .card.hit { animation: card-hit .4s ease; }
+@keyframes card-hit { 30% { transform: translateX(-7px) rotate(-2.5deg); filter: brightness(1.7) saturate(.4); } 60% { transform: translateX(6px) rotate(2deg); } }
+.slot .card.dealt { animation: card-dealt .45s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes card-dealt { from { transform: translateY(-70px) rotate(-7deg) scale(.7); opacity: 0; } }
+.slot .card.dying { animation: card-dying .5s ease forwards; }
+@keyframes card-dying { to { transform: translateY(26px) rotate(9deg) scale(.82); opacity: 0; filter: grayscale(1); } }
+
+/* enemy hand backs */
+.card-back {
+  width: 82px; aspect-ratio: 82 / 108; flex: none; margin: 0 -9px;
+  border-radius: 10px; border: 2.5px solid rgba(230, 222, 255, .8);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(211,191,255,.5), transparent 46%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.06) 0 7px, transparent 7px 14px),
+    linear-gradient(165deg, #3b2a78, #170f38 78%);
+  box-shadow: 0 8px 18px rgba(0,0,0,.5);
+  display: grid; place-items: center;
+  font-size: 34px; color: #e6deff; text-shadow: 0 0 14px rgba(180,150,255,.9);
+  transform-origin: 50% 0;
+}
